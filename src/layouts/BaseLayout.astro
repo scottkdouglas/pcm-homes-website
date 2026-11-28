@@ -157,6 +157,51 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
       });
     })();
   </script>
+  <!-- Lead source capture. Separate from GA so it still works when a
+       visitor blocks analytics. Records where this visit started and, for
+       90 days, where the visitor's first visit started. The contact form
+       attaches both to the Formspree submission. Nothing leaves the browser
+       unless the visitor submits the form. -->
+  <script is:inline>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
+          .map(function (k) { var v = params.get(k); return v ? k.slice(4) + '=' + v.slice(0, 80) : ''; })
+          .filter(Boolean).join(', ');
+        var ref = '';
+        try {
+          if (document.referrer) {
+            var r = new URL(document.referrer);
+            if (r.host !== location.host) ref = (r.host + r.pathname).slice(0, 150);
+          }
+        } catch (e) {}
+        var ua = navigator.userAgent || '';
+        var app = /Instagram/i.test(ua) ? 'Instagram app'
+          : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook app'
+          : '';
+        var ad = params.get('gclid') ? 'Google ad click'
+          : params.get('fbclid') ? 'Facebook/Instagram link click'
+          : '';
+        var landing = location.pathname.slice(0, 150);
+        var now = new Date().toISOString().slice(0, 10);
+        var touch = {
+          date: now,
+          landing: landing,
+          referrer: ref || '(none)',
+          utm: utm || '(none)',
+          via: [app, ad].filter(Boolean).join(', ') || '(none)'
+        };
+        if (!sessionStorage.getItem('pcm_visit')) {
+          sessionStorage.setItem('pcm_visit', JSON.stringify(touch));
+        }
+        var first = null;
+        try { first = JSON.parse(localStorage.getItem('pcm_first') || 'null'); } catch (e) {}
+        var age = first && first.date ? (Date.now() - Date.parse(first.date)) / 864e5 : Infinity;
+        if (!first || !(age <= 90)) localStorage.setItem('pcm_first', JSON.stringify(touch));
+      } catch (e) {}
+    })();
+  </script>
   <slot name="head" />
 </head>
 <body class:list={["min-h-screen flex flex-col", showCtaBar && "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"]}>

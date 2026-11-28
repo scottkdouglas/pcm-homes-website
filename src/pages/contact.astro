@@ -330,6 +330,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const consentLabel = consentBox?.closest('label')?.textContent?.trim() ?? '';
         formData.set('marketing_consent', consentBox?.checked ? 'yes' : 'no');
         formData.set('marketing_consent_text', consentLabel);
+        // Lead source, captured by BaseLayout on the visitor's first page.
+        // Read as one line each so the Formspree email stays scannable.
+        const describe = (key: string, store: Storage) => {
+          try {
+            const t = JSON.parse(store.getItem(key) || 'null');
+            if (!t) return 'unknown';
+            return `${t.date} | landed on ${t.landing} | from ${t.referrer} | utm ${t.utm} | via ${t.via}`;
+          } catch { return 'unknown'; }
+        };
+        formData.set('source_this_visit', describe('pcm_visit', sessionStorage));
+        formData.set('source_first_visit', describe('pcm_first', localStorage));
+        formData.set('source_form_page', location.pathname);
         const response = await fetch('https://formspree.io/f/mlgllpnk', {
           method: 'POST',
           body: formData,
