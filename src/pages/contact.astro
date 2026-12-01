@@ -192,6 +192,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <span>Send me occasional highlights from recent PCM Homes projects, plus building tips. Unsubscribe anytime.</span>
               </label>
 
+              <!-- Honeypot. Formspree silently drops any submission where
+                   _gotcha has a value. Kept off-screen (not display:none,
+                   which some bots skip) and out of the tab order and
+                   accessibility tree so real visitors never fill it. -->
+              <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="_gotcha">Leave this field empty</label>
+                <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+              </div>
+
               <!-- Submit Button -->
               <button
                 type="submit"
