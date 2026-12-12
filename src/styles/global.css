@@ -219,16 +219,17 @@ h1, h2, h3, h4 {
   width: 100%;
   padding: 1rem;
   background: white;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #8a8a8a; /* 3.4:1 on white, enough to read as a field (WCAG 1.4.11) */
   font-family: var(--font-body);
   font-size: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease;
 }
 
+/* Charcoal ring matches the sitewide focus style. The old gold glow was 2.25:1. */
 .form-input:focus {
-  outline: none;
-  border-color: var(--color-timber);
-  box-shadow: 0 0 0 3px rgba(200, 168, 124, 0.1);
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 2px;
+  border-color: var(--color-charcoal);
 }
 
 .form-input::placeholder {

@@ -38,6 +38,6 @@ Yes, we work on occupied homes! We understand the importance of minimizing disru
 
 We offer emergency repair services and can accommodate rush projects when needed.
 
-### Service Areas
+### Renovation Service Areas
 
 We serve Muskoka Lakes, Kawartha Lakes, Durham Region, York Region, and the GTA.

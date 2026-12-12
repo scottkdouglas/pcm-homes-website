@@ -205,6 +205,7 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
   <slot name="head" />
 </head>
 <body class:list={["min-h-screen flex flex-col", showCtaBar && "pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"]}>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-[var(--color-charcoal)] focus:px-4 focus:py-3 focus:font-medium">Skip to content</a>
   <!-- Scroll Progress Bar -->
   <div id="scroll-progress" class="scroll-progress" style="transform: scaleX(0);"></div>
 
@@ -247,7 +248,7 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
         </div>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-button" class="md:hidden relative z-10 p-2 -mr-2" aria-label="Toggle menu">
+        <button id="mobile-menu-button" class="md:hidden relative z-10 p-2 -mr-2" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
           <div class="w-6 h-5 relative flex flex-col justify-between" id="hamburger">
             <span class="w-full h-px bg-current transition-[transform,opacity] duration-300 origin-left" id="line1"></span>
             <span class="w-full h-px bg-current transition-[transform,opacity] duration-300" id="line2"></span>
@@ -270,18 +271,18 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
   </header>
 
   <!-- Main Content -->
-  <main class="flex-grow">
+  <main id="main" tabindex="-1" class="flex-grow focus:outline-none">
     <slot />
   </main>
 
   <!-- Mobile contact bar: one tap to the contact form from anywhere on the page.
        Phone stays in the footer and on the contact page only (client request, May 2026). -->
   {showCtaBar && (
-  <div data-cta-bar class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 pb-[env(safe-area-inset-bottom)]">
+  <nav aria-label="Quick contact" data-cta-bar class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 pb-[env(safe-area-inset-bottom)]">
     <a href="/contact#contact-form" class="h-16 w-full flex items-center justify-center bg-[var(--color-charcoal)] text-white text-sm font-medium tracking-wide uppercase active:bg-[var(--color-timber)]">
       Work With Us
     </a>
-  </div>
+  </nav>
   )}
 
   <!-- Footer -->
@@ -302,13 +303,13 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
             Custom homes, cottages and renovations in Durham, York, the GTA, Kawartha Lakes and Muskoka. In business since 2016, led by Dan Edralin.
           </p>
           <div class="flex gap-4">
-            <a href="https://www.instagram.com/pcmconstruction/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-[var(--color-timber)] hover:text-[var(--color-timber)] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <a href="https://www.instagram.com/pcmconstruction/" target="_blank" rel="noopener noreferrer" aria-label="PCM Homes on Instagram (opens in a new tab)" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-[var(--color-timber)] hover:text-[var(--color-timber)] transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
               </svg>
             </a>
-            <a href="https://www.facebook.com/profile.php?id=100071860930470" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-[var(--color-timber)] hover:text-[var(--color-timber)] transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <a href="https://www.facebook.com/profile.php?id=100071860930470" target="_blank" rel="noopener noreferrer" aria-label="PCM Homes on Facebook (opens in a new tab)" class="w-10 h-10 border border-white/20 flex items-center justify-center hover:border-[var(--color-timber)] hover:text-[var(--color-timber)] transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
               </svg>
             </a>
@@ -317,7 +318,7 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
 
         <!-- Services Column -->
         <div>
-          <h4 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/40">Services</h4>
+          <h2 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/60">Services</h2>
           <ul class="space-y-3">
             <li><a href="/services/custom-homes" class="text-white/70 hover:text-[var(--color-timber)] transition-colors text-sm">Custom Homes</a></li>
             <li><a href="/services/a-frame-cabins" class="text-white/70 hover:text-[var(--color-timber)] transition-colors text-sm">A-Frame Cabins</a></li>
@@ -328,7 +329,7 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
 
         <!-- Locations Column -->
         <div>
-          <h4 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/40">Service Areas</h4>
+          <h2 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/60">Service Areas</h2>
           <ul class="space-y-3">
             <li><a href="/locations/muskoka" class="text-white/70 hover:text-[var(--color-timber)] transition-colors text-sm">Muskoka Lakes</a></li>
             <li><a href="/locations/kawartha-lakes" class="text-white/70 hover:text-[var(--color-timber)] transition-colors text-sm">Kawartha Lakes</a></li>
@@ -340,7 +341,7 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
 
         <!-- Contact Column -->
         <div>
-          <h4 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/40">Contact</h4>
+          <h2 class="text-xs font-semibold tracking-[0.2em] uppercase mb-6 text-white/60">Contact</h2>
           <ul class="space-y-4">
             <li>
               <a href="tel:+19057161939" class="flex items-center gap-3 py-1 text-white/70 hover:text-[var(--color-timber)] transition-colors text-sm">
@@ -373,16 +374,18 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
     <div class="border-t border-white/10">
       <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p class="text-white/40 text-sm">
+          <p class="text-white/60 text-sm">
             &copy; {new Date().getFullYear()} PCM Homes. All rights reserved.
             <span class="hidden sm:inline mx-2 text-white/20" aria-hidden="true">|</span>
-            <a href="/privacy" class="block sm:inline mt-2 sm:mt-0 text-center sm:text-left underline-offset-4 hover:text-white/70 hover:underline transition-colors">Privacy Policy</a>
+            <a href="/privacy" class="block sm:inline mt-2 sm:mt-0 text-center sm:text-left underline-offset-4 hover:text-white hover:underline transition-colors">Privacy Policy</a>
+            <span class="hidden sm:inline mx-2 text-white/20" aria-hidden="true">|</span>
+            <a href="/privacy#accessibility" class="block sm:inline mt-2 sm:mt-0 text-center sm:text-left underline-offset-4 hover:text-white hover:underline transition-colors">Accessibility</a>
           </p>
-          <div class="flex items-center gap-6 text-white/40 text-sm">
+          <div class="flex items-center gap-6 text-white/60 text-sm">
             <span>Fully Insured</span>
-            <span class="w-1 h-1 rounded-full bg-white/20"></span>
+            <span class="w-1 h-1 rounded-full bg-white/20" aria-hidden="true"></span>
             <span>2-Year Warranty</span>
-            <span class="w-1 h-1 rounded-full bg-white/20"></span>
+            <span class="w-1 h-1 rounded-full bg-white/20" aria-hidden="true"></span>
             <span>In Business Since 2016</span>
           </div>
         </div>
@@ -478,11 +481,12 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
     const line3 = document.getElementById('line3');
     let menuOpen = false;
 
-    mobileMenuButton?.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      mobileMenu?.classList.toggle('hidden');
+    const setMenu = (open: boolean) => {
+      menuOpen = open;
+      mobileMenu?.classList.toggle('hidden', !open);
+      mobileMenuButton?.setAttribute('aria-expanded', String(open));
 
-      if (menuOpen) {
+      if (open) {
         line1?.classList.add('rotate-45', 'translate-y-2');
         line2?.classList.add('opacity-0');
         line3?.classList.add('-rotate-45', '-translate-y-2');
@@ -490,6 +494,16 @@ const breadcrumbLd = breadcrumbs && breadcrumbs.length
         line1?.classList.remove('rotate-45', 'translate-y-2');
         line2?.classList.remove('opacity-0');
         line3?.classList.remove('-rotate-45', '-translate-y-2');
+      }
+    };
+
+    mobileMenuButton?.addEventListener('click', () => setMenu(!menuOpen));
+
+    // Escape closes the menu and returns focus to the button.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) {
+        setMenu(false);
+        mobileMenuButton?.focus();
       }
     });
   </script>

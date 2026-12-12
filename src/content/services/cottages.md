@@ -23,7 +23,7 @@ While A-frame kits are currently popular, we're not limited to any particular st
 - Rental properties
 - Weekend getaways
 
-### Timeline
+### Cottage Timeline
 
 Kit builds (cottages): 6-8 months, barring delays. Custom designs may require additional time for planning and permitting.
 
